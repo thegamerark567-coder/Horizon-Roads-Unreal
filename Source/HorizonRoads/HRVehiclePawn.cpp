@@ -2,7 +2,6 @@
 #include "Camera/CameraComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "GameFramework/SpringArmComponent.h"
-#include "GameFramework/PlayerController.h"
 #include "UObject/ConstructorHelpers.h"
 #include "Engine/StaticMesh.h"
 
@@ -17,7 +16,7 @@ AHRVehiclePawn::AHRVehiclePawn()
     Chassis->SetRelativeScale3D(FVector(2.15f, 0.95f, 0.42f));
     Chassis->SetRelativeLocation(FVector(0, 0, 72));
     Chassis->SetSimulatePhysics(true);
-    Chassis->SetMassOverrideIn kg(NAME_None, 1450.0f, true);
+    Chassis->SetMassOverrideInKg(NAME_None, 1450.0f, true);
     Chassis->SetLinearDamping(0.12f);
     Chassis->SetAngularDamping(1.8f);
     Chassis->SetCollisionProfileName(TEXT("PhysicsActor"));
@@ -58,16 +57,8 @@ void AHRVehiclePawn::Tick(float DeltaSeconds)
     const float SteeringAuthority = FMath::Clamp(Velocity.Size() / 900.0f, 0.18f, 1.0f);
     Chassis->AddTorqueInRadians(FVector(0, 0, SteeringInput * SteeringTorque * SteeringAuthority));
 
-    if (bHandbrake)
-    {
-        Chassis->SetLinearDamping(BrakeDamping);
-        Chassis->SetAngularDamping(5.0f);
-    }
-    else
-    {
-        Chassis->SetLinearDamping(0.12f);
-        Chassis->SetAngularDamping(1.8f);
-    }
+    Chassis->SetLinearDamping(bHandbrake ? BrakeDamping : 0.12f);
+    Chassis->SetAngularDamping(bHandbrake ? 5.0f : 1.8f);
 }
 
 void AHRVehiclePawn::SetThrottle(float Value) { ThrottleInput = FMath::Clamp(Value, -1.0f, 1.0f); }
