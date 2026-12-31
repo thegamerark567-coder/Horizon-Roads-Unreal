@@ -1,0 +1,13 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.6",
+  "Category": "Games",
+  "Description": "Horizon Roads - open-world arcade racing game.",
+  "Modules": [
+    { "Name": "HorizonRoads", "Type": "Runtime", "LoadingPhase": "Default" }
+  ],
+  "Plugins": [
+    { "Name": "EnhancedInput", "Enabled": true },
+    { "Name": "ChaosVehiclesPlugin", "Enabled": true }
+  ]
+}
