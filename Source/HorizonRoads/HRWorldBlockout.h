@@ -5,6 +5,7 @@
 #include "HRWorldBlockout.generated.h"
 
 class UStaticMesh;
+class UStaticMeshComponent;
 class USceneComponent;
 
 UCLASS()

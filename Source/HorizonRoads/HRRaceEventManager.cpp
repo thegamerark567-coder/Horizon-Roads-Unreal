@@ -1,5 +1,6 @@
 #include "HRRaceEventManager.h"
 #include "Engine/Engine.h"
+#include "Engine/World.h"
 
 AHRRaceEventManager::AHRRaceEventManager()
 {
@@ -13,7 +14,6 @@ void AHRRaceEventManager::StartRace()
 
     RaceStartTime = GetWorld()->GetTimeSeconds();
     bRaceActive = true;
-
     if (GEngine)
     {
         GEngine->AddOnScreenDebugMessage(-1, 3.0f, FColor::Green,
@@ -26,6 +26,12 @@ void AHRRaceEventManager::ResetRace()
     bRaceActive = false;
     NextCheckpointIndex = 0;
     RaceStartTime = 0.0f;
+}
+
+float AHRRaceEventManager::GetRaceElapsedTime() const
+{
+    return bRaceActive && GetWorld()
+        ? FMath::Max(0.0f, GetWorld()->GetTimeSeconds() - RaceStartTime) : 0.0f;
 }
 
 void AHRRaceEventManager::RegisterCheckpoint(const int32 CheckpointIndex)
@@ -43,25 +49,21 @@ void AHRRaceEventManager::RegisterCheckpoint(const int32 CheckpointIndex)
     }
 
     ++NextCheckpointIndex;
-
     if (NextCheckpointIndex >= TotalCheckpoints)
     {
         bRaceActive = false;
         const float FinishTime = GetWorld()->GetTimeSeconds() - RaceStartTime;
-
         if (GEngine)
         {
-            const FString Result = FString::Printf(
-                TEXT("RACE COMPLETE  |  TIME: %.2f s"), FinishTime);
-            GEngine->AddOnScreenDebugMessage(-1, 8.0f, FColor::Green, Result);
+            GEngine->AddOnScreenDebugMessage(-1, 8.0f, FColor::Green,
+                FString::Printf(TEXT("RACE COMPLETE  |  TIME: %.2f s"), FinishTime));
         }
         return;
     }
 
     if (GEngine)
     {
-        const FString Progress = FString::Printf(
-            TEXT("CHECKPOINT %d / %d"), NextCheckpointIndex, TotalCheckpoints);
-        GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Cyan, Progress);
+        GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Cyan,
+            FString::Printf(TEXT("CHECKPOINT %d / %d"), NextCheckpointIndex, TotalCheckpoints));
     }
 }
