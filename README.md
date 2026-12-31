@@ -1,35 +1,52 @@
 # Horizon Roads — Unreal Engine Edition
 
-A new PC-first branch of the project, built as an Unreal Engine 5 C++ game foundation. The Three.js prototype remains in the separate `Open-World-Racer` repository; this repo is the native-game track.
+A PC-first open-world driving game built in Unreal Engine 5.6 with an original world, original identity and a high-end visual target inspired by the presentation quality of modern open-world racers.
 
-## Target
-- Unreal Engine 5.6 project (`HorizonRoads.uproject`)
-- Windows PC first; controller-ready input mappings
-- C++ gameplay foundation with physics-driven arcade vehicle pawn and chase camera
-- Rendering defaults prepared for Lumen, Virtual Shadow Maps and Nanite-capable assets
+The older Three.js experiment remains separate in `Open-World-Racer`. This repository is the native Unreal game.
+
+## Game direction
+
+- **Platform:** Windows PC first; controller and keyboard support.
+- **Genre:** Open-world arcade/simcade street racing.
+- **World:** A large, connected driving region with a dense city, mountain roads, countryside, industrial areas, highways and coastal/waterfront routes.
+- **Progression:** Solo career built around discoverable events, rival challenges, time trials, point-to-point races, speed zones, drift challenges and exploration.
+- **No club system:** No mandatory clubs, crew membership or club reputation progression.
+- **Visual target:** Forza-Horizon-inspired fidelity, with original assets and art direction. This is a target, not a claim that the current build already reaches it.
 
 ## Current status
-This is the **first playable foundation**, not a finished open-world game. It contains a compilable project structure and a basic physics-driven placeholder vehicle. Production-quality cars, roads, terrain, lighting, audio, missions, traffic and world streaming still need to be authored and tested in Unreal Editor.
 
-## Open on a Windows PC
-1. Install Unreal Engine 5.6 through Epic Games Launcher and install Visual Studio 2022 with the **Game development with C++** workload.
-2. Download or clone this repository.
-3. Right-click `HorizonRoads.uproject` and choose **Generate Visual Studio project files**.
-4. Open `HorizonRoads.sln`, build the `Development Editor` target, then open `HorizonRoads.uproject`.
-5. Create a level named `Main` with a large landscape/road test area, set it as the editor startup map, and press Play. The initial pawn is intentionally a physics test block until licensed vehicle art is added.
+The repository currently contains the Unreal C++ project foundation, a basic physics-driven placeholder vehicle pawn, input/configuration foundations and a high-end rendering configuration baseline. It is **not yet a finished or verified playable open-world game**.
 
-## Controls
+Production car assets, Chaos vehicle tuning, the authored world, road/terrain materials, mission systems, traffic, audio, UI, save progression and PC performance validation remain to be built and tested in Unreal Editor.
+
+## Core gameplay plan
+
+1. Replace the placeholder chassis with a properly rigged vehicle and Chaos Vehicles setup, including suspension, tyre grip, drivetrain, gearbox, braking, assists and tuning.
+2. Build the streamed open world: city districts, highways, mountain passes, rural roads, industrial zones, coastlines, landmarks and off-road routes.
+3. Add solo activities: circuit and sprint races, point-to-point street races, time trials, drift events, speed traps/zones, checkpoint challenges, delivery/route challenges and rival encounters.
+4. Add progression: credits, event unlocks, car collection, upgrades, tuning, garage, player stats and save/load.
+5. Add traffic, world ambience, dynamic weather/time-of-day, audio, map/navigation, event UI and accessibility/settings.
+6. Profile and optimise across PC hardware tiers, then package and test a Windows build.
+
+## Graphics direction
+
+See [Docs/Graphics-Art-Direction.md](Docs/Graphics-Art-Direction.md) for the requested rendering techniques and implementation notes. See [Docs/Game-Design-Roadmap.md](Docs/Game-Design-Roadmap.md) for the full game direction and production milestones.
+
+## Open in Unreal Engine
+
+1. Install Unreal Engine 5.6 and Visual Studio 2022 with the **Game development with C++** workload.
+2. Clone this repository.
+3. Right-click `HorizonRoads.uproject` and generate Visual Studio project files.
+4. Build the Development Editor target and open the project in Unreal Editor.
+5. Create and author the initial test level and assets in the editor.
+
+## Controls (current prototype)
+
 - W / S: throttle / reverse
 - A / D: steering
 - Space: handbrake
-- Gamepad left stick: steering; gamepad face button right: handbrake
+- Gamepad left stick: steering; right face button: handbrake
 
 ## Important constraints
-Unreal Editor and a Windows build environment are required to compile and run this native PC project. GitHub can store and version the source, but it cannot replace the Unreal Editor or verify rendering/physics. No third-party game assets are bundled yet; add only assets you own or are licensed to use.
 
-## Planned production milestones
-1. Replace the test chassis with a properly rigged vehicle and Chaos Vehicles setup.
-2. Build a large streamed landscape with road spline tooling, biomes, foliage and weather.
-3. Add checkpoint races, speed zones, point-to-point events and solo progression (no club system).
-4. Add traffic, traffic rules, world activities, audio and save progression.
-5. Profile and optimise for a range of PC GPUs, then package a Windows build.
+A Windows build environment and Unreal Editor are required to compile, run and validate this native project. GitHub stores the source but does not replace Unreal Editor or prove that rendering/physics work. No third-party game assets are bundled; use original or properly licensed assets only.
