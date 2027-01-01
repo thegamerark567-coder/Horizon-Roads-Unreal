@@ -10,7 +10,6 @@ AHRVehiclePawn::AHRVehiclePawn()
     PrimaryActorTick.bCanEverTick = true;
     Chassis = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Chassis"));
     SetRootComponent(Chassis);
-
     static ConstructorHelpers::FObjectFinder<UStaticMesh> BodyMesh(TEXT("/Engine/BasicShapes/Cube.Cube"));
     if (BodyMesh.Succeeded()) Chassis->SetStaticMesh(BodyMesh.Object);
     Chassis->SetRelativeScale3D(FVector(2.15f, 0.95f, 0.42f));
@@ -29,34 +28,30 @@ AHRVehiclePawn::AHRVehiclePawn()
     CameraBoom->bEnableCameraLag = true;
     CameraBoom->CameraLagSpeed = 5.5f;
     CameraBoom->bUsePawnControlRotation = false;
-
     FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
     FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
-    FollowCamera->SetRelativeRotation(FRotator(-10.0f, 0.0f, 0.0f));
+    FollowCamera->SetRelativeRotation(FRotator(-10, 0, 0));
     AutoPossessPlayer = EAutoReceiveInput::Player0;
 }
 
-void AHRVehiclePawn::BeginPlay()
+void AHRVehiclePawn::BeginPlay() { Super::BeginPlay(); }
+
+float AHRVehiclePawn::GetSpeedKmh() const
 {
-    Super::BeginPlay();
+    return Chassis ? Chassis->GetPhysicsLinearVelocity().Size() * 0.036f : 0.0f;
 }
 
 void AHRVehiclePawn::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
     if (!Chassis || !Chassis->IsSimulatingPhysics()) return;
-
-    const FVector Forward = Chassis->GetForwardVector();
     const FVector Velocity = Chassis->GetPhysicsLinearVelocity();
-    const float SpeedKmh = Velocity.Size() * 0.036f;
-    const float SpeedFactor = FMath::Clamp(1.0f - SpeedKmh / MaxSpeedKmh, 0.12f, 1.0f);
-
+    const float SpeedKmh = GetSpeedKmh();
+    const float SpeedFactor = FMath::Clamp(1.0f - SpeedKmh / FMath::Max(MaxSpeedKmh, 1.0f), 0.12f, 1.0f);
     if (FMath::Abs(ThrottleInput) > KINDA_SMALL_NUMBER)
-        Chassis->AddForce(Forward * ThrottleInput * EngineForce * SpeedFactor);
-
+        Chassis->AddForce(Chassis->GetForwardVector() * ThrottleInput * EngineForce * SpeedFactor);
     const float SteeringAuthority = FMath::Clamp(Velocity.Size() / 900.0f, 0.18f, 1.0f);
     Chassis->AddTorqueInRadians(FVector(0, 0, SteeringInput * SteeringTorque * SteeringAuthority));
-
     Chassis->SetLinearDamping(bHandbrake ? BrakeDamping : 0.12f);
     Chassis->SetAngularDamping(bHandbrake ? 5.0f : 1.8f);
 }
