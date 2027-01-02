@@ -4,9 +4,6 @@
 #include "GameFramework/Actor.h"
 #include "HRWorldTimeWeather.generated.h"
 
-class ADirectionalLight;
-class ASkyLight;
-class AExponentialHeightFog;
 class UDirectionalLightComponent;
 class USkyLightComponent;
 class UExponentialHeightFogComponent;
@@ -26,6 +23,8 @@ public:
     float GetTimeOfDay() const { return TimeOfDayHours; }
 
 protected:
+    virtual void BeginPlay() override;
+
     UPROPERTY(EditAnywhere, Category="World|Time", meta=(ClampMin="0.0", ClampMax="24.0"))
     float TimeOfDayHours = 16.5f;
     UPROPERTY(EditAnywhere, Category="World|Time")
